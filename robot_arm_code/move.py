@@ -21,7 +21,7 @@ def move_to(ser, limits, joint, pos, current, t=5):
             current[3] = pos
         case "wrist_roll":
             current[4] = pos
- 
+
 
     return current
         
@@ -59,7 +59,7 @@ def send_trajectory(current, trajectory, ser, LIMITS):
         current = move_to(ser, LIMITS, "shoulder", frame[1], current=current)
         current = move_to(ser, LIMITS, "elbow", frame[2], current=current)
         current = move_to(ser, LIMITS, "wrist_pitch", frame[3], current=current)
-        
+        current = move_to(ser, LIMITS, "wrist_roll", frame[0], current=current)
 
 
     return current

@@ -50,7 +50,7 @@ def ik(x, y, z, pitch_deg):
     elbow = -acos(c)
     shoulder = atan2(wz, wr) - atan2(L2 * sin(elbow), L1 + L2 * cos(elbow))
     wrist = pitch - shoulder - elbow
-
+    
     joint_angles = [atan2(y, x), shoulder, elbow, wrist]
 
 
@@ -93,6 +93,7 @@ def create_trajectory(x,y,z, current):
         for j in range(len(joint_angles)):
             frame.append(int(
                 current[j] + (pulses[j] - current[j]) * (i + 1) / time_steps
+                
             ))
         trajectory.append(frame) 
 

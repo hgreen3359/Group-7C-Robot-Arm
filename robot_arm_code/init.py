@@ -1,6 +1,6 @@
-import serial, time
 
-
+import serial
+import time
 
 
 
@@ -10,7 +10,7 @@ import serial, time
 # Measure L0 on your arm, and update L1-L3 once your extension is fitted.
 L0 =  6.35 # 6.35cm, table to shoulder joint height (derived, approx)
 L1 = 14.61   # cm, shoulder -> elbow
-L2 = 18.73   # cm, elbow -> wrist
+L2 = 36.5   # cm, elbow -> wrist
 L3 = 8.57    # cm, wrist -> gripper tip
  
 NUM_JOINTS = 6                      # channel: 0 base, 1 shoulder, 2 elbow, 3 wrist, 4 gripper
@@ -25,7 +25,7 @@ HOME = [1500, 1500, 1500, 1500, 1500]     # pulses (us) at start-up
 #   gripper   : angle of link 4 relative to link 3
 ZERO = [0, 90, -90, 0, 0]              # geometric angle (deg) at a 1500 us pulse
 SIGN = [1, 1, -1, -1, 1]              # flip to -1 if a servo is mounted reversed
-US_PER_DEG = 10.0                   # calibrate against your servos
+US_PER_DEG = 10                # calibrate against your servos
 LIMITS = [(700, 2300)] * NUM_JOINTS # pulse limits (us) per channel - set the real safe ranges
  
 
@@ -56,7 +56,7 @@ def position_limits():
     }
 
 
-def INIT(port="COM12", baud=115200):
+def INIT(port="COM4", baud=115200):
     ser = serial.Serial(port, baud, timeout=2)
     ser.dtr = True
     ser.rts = True

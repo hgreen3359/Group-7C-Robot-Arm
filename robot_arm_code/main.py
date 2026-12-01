@@ -34,13 +34,27 @@ try:
 
     move.home_position(ser, LIMITS )
 
+
+
+
+
+
+
+
+
+
     coordinates = define_coordianates()
     positions = coordinates_to_positions(coordinates)
+
+
+
+
 
     for x, y, z, grip in positions:
         trajectory = generate_trajectories.create_trajectory(x, y, z, current)
         current = move.send_trajectory(current, trajectory, ser, LIMITS)   # move first
-        move.gripper_activate(ser, LIMITS, open_close=grip)                # then set gripper
+        move.gripper_activate(ser, LIMITS, open_close=grip)  
+        current = move.send_trajectory(current, trajectory, ser, LIMITS) 
         time.sleep(0.5)
 
 
