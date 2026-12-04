@@ -47,10 +47,20 @@ def home_position(ser, limits ): # home position for the robot
     move_to(ser, limits, "shoulder", 1500, current)
     move_to(ser, limits, "elbow", 1500, current)
     move_to(ser, limits, "wrist_pitch", 1500, current)
-    move_to(ser, limits, "wrist_roll", 1500, current   )
+    # move_to(ser, limits, "wrist_roll", 1500, current   )
     gripper_activate(ser, limits,  open_close="open")
+    print("Testing wrist servo")
 
+    move_to(ser, limits, "wrist_pitch", 1200, current)
+    time.sleep(2)
 
+    move_to(ser, limits, "wrist_pitch", 1800, current)
+    time.sleep(2)
+
+    move_to(ser, limits, "wrist_pitch", 1500, current)
+    time.sleep(2)
+
+    return current
 
 def send_trajectory(current, trajectory, ser, LIMITS):
 
@@ -59,7 +69,9 @@ def send_trajectory(current, trajectory, ser, LIMITS):
         current = move_to(ser, LIMITS, "shoulder", frame[1], current=current)
         current = move_to(ser, LIMITS, "elbow", frame[2], current=current)
         current = move_to(ser, LIMITS, "wrist_pitch", frame[3], current=current)
-        current = move_to(ser, LIMITS, "wrist_roll", frame[0], current=current)
+
+        current=move_to(ser,LIMITS,"wrist_pitch",frame[3],current=current)
+        # current = move_to(ser, LIMITS, "wrist_roll", frame[0], current=current)
 
 
     return current
