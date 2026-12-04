@@ -26,7 +26,7 @@ HOME = [1500, 1500, 1500, 1500, 1500]     # pulses (us) at start-up
 ZERO = [0, 90, -90, 0, 0]              # geometric angle (deg) at a 1500 us pulse
 SIGN = [1, 1, -1, -1, 1]              # flip to -1 if a servo is mounted reversed
 US_PER_DEG = 10                # calibrate against your servos
-LIMITS = [(700, 2300)] * NUM_JOINTS # pulse limits (us) per channel - set the real safe ranges
+LIMITS = [(500, 2500)] * NUM_JOINTS # pulse limits (us) per channel - set the real safe ranges
  
 
 
@@ -56,7 +56,8 @@ def position_limits():
     }
 
 
-def INIT(port="COM4", baud=115200):
+def INIT(port="COM5", baud=115200):
+    print(f"Connecting to {port}")
     ser = serial.Serial(port, baud, timeout=2)
     ser.dtr = True
     ser.rts = True
